@@ -1,0 +1,41 @@
+Product Requirements Document (PRD)1. Project Overview
+
+* Goal: Deploy a resilient, scalable, two-tier application (Frontend and Database) on a local Kubernetes cluster to demonstrate mastery of K8s architecture and primitives.
+* Target Environment: A single-node Kubernetes cluster managed via Minikube.
+
+2. Core Features & Requirements
+Each requirement maps directly to a specific module in the LFS158 syllabus.
+
+* Cluster Orchestration:
+* Initialize and manage the environment using minikube.
+   * Interact with the cluster using the kubectl CLI for all operations.
+* Application Deployment (Stateless):
+* Deploy a Frontend (e.g., Nginx or a simple Python app) using a Deployment controller.
+   * Ensure high availability by configuring ReplicaSets to run at least 3 instances.
+* Stateful Management & Storage:
+* Deploy a Backend database (e.g., Redis or MySQL).
+   * Implement Persistent Volumes (PV) and Persistent Volume Claims (PVC) to ensure data survives pod restarts.
+* Networking & Access:
+* Create a ClusterIP Service for internal communication between the frontend and database.
+   * Expose the frontend to the host machine using a NodePort Service or Ingress.
+* Configuration & Security:
+* Use ConfigMaps to store non-sensitive application settings (e.g., background colors or API endpoints).
+   * Use Secrets to store sensitive database credentials securely.
+
+3. Success Metrics
+
+* Persistence: Deleting a database Pod should not result in data loss because of the attached Volume.
+* Scalability: Increasing the replica count in the Deployment YAML should immediately trigger the creation of new Pods.
+* Connectivity: The frontend application must successfully read/write data to the backend via the Service DNS name.
+
+4. Technical Implementation Steps
+
+   1. Environment: Start your cluster with minikube start.
+   2. Configuration: Create a configmap.yaml and secret.yaml for your database environment variables.
+   3. Storage: Define a pv.yaml and pvc.yaml for your database storage.
+   4. Database: Deploy the database with a Deployment (or StatefulSet) and an internal Service.
+   5. Frontend: Deploy the frontend app with a Deployment and expose it with a NodePort Service.
+   6. Access: Use minikube service <service-name> to open the app in your browser.
+
+Would you like the YAML manifest templates for these components to get started on the implementation?
+
