@@ -1,0 +1,4 @@
+project_name  = "cn-guestbook"
+region        = "eu-west-2"
+vpc_cidr      = "10.8.0.0/20"
+instance_type = "t2.medium"

@@ -1,0 +1,32 @@
+# PV and PVC for Guestbook application
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: data-pv
+  namespace: guestbook
+spec:
+  storageClassName: "data-storage"
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: "/mnt/data"
+  claimRef:
+    name: data-pvc
+    namespace: guestbook
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data-pvc
+  namespace: guestbook
+spec:
+  storageClassName: "data-storage"
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+  volumeName: data-pv

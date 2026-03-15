@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-service
+  namespace: guestbook
+spec:
+  selector:
+    app: mongodb
+  ports:
+    - name: http
+      protocol: TCP
+      port: 27017
+      targetPort: 27017
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nobzoapi-service
+  namespace: guestbook
+spec:
+  type: NodePort
+  # type: LoadBalancer
+  selector:
+    app: nobzoapi
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 3001
+      nodePort: 30007
+  # externalIPs:
+  #   - 198.51.100.32

@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongodb-deployment
+  namespace: guestbook
+spec:
+  selector:
+    matchLabels:
+      app: mongodb
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: mongodb
+    spec:
+      containers:
+        - name: mongodb
+          image: mongo:latest
+          ports:
+            - containerPort: 27017
+          env:
+            - name: MONGO_INITDB_ROOT_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: env-secret
+                  key: DB_USERNAME
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: env-secret
+                  key: DB_PASSWORD
+          # volumes:
+          #   - name: mongodb-data
+          #     persistentVolumeClaim:
+          #       claimName: mongodb-pvc
+      volumes:
+        - name: data-pv
+          persistentVolumeClaim:
+            claimName: data-pvc
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nobzoapi-deployment
+  namespace: guestbook
+spec:
+  selector:
+    matchLabels:
+      app: nobzoapi
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: nobzoapi
+    spec:
+      containers:
+        - name: nobzoapi
+          image: philipoyelegbin/nobzoapi:latest
+          ports:
+            - containerPort: 3001
+          env:
+            - name: PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: env-config
+                  key: PORT
+            - name: DATABASE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: env-config
+                  key: DATABASE_URL
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: env-secret
+                  key: JWT_SECRET

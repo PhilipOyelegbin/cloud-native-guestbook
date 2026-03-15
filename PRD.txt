@@ -1,4 +1,6 @@
-Product Requirements Document (PRD)1. Project Overview
+Product Requirements Document (PRD)
+
+1. Project Overview
 
 * Goal: Deploy a resilient, scalable, two-tier application (Frontend and Database) on a local Kubernetes cluster to demonstrate mastery of K8s architecture and primitives.
 * Target Environment: A single-node Kubernetes cluster managed via Minikube.
@@ -36,6 +38,3 @@ Each requirement maps directly to a specific module in the LFS158 syllabus.
    4. Database: Deploy the database with a Deployment (or StatefulSet) and an internal Service.
    5. Frontend: Deploy the frontend app with a Deployment and expose it with a NodePort Service.
    6. Access: Use minikube service <service-name> to open the app in your browser.
-
-Would you like the YAML manifest templates for these components to get started on the implementation?
-
